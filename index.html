@@ -178,7 +178,7 @@
     font-size:23px;font-weight:800;line-height:1.1;
   }
   .portrait-caption span{display:block;font-size:14.5px;font-weight:700;color:#a83a0d;margin-top:3px}
-  .phone-stage{position:absolute;left:0;bottom:-38px;z-index:3}
+  .phone-stage{position:absolute;right:-70px;bottom:-38px;z-index:3;transform:scale(.72);transform-origin:bottom right}
   .phone{
     width:218px;background:#0d0a16;border-radius:36px;padding:9px;
     box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,248,236,.16);
@@ -233,7 +233,7 @@
     .portrait-caption span{font-size:13.5px}
     .phone{
       width:154px;border-radius:30px;padding:7px;
-      transform:rotate(-3.5deg) scale(.8);transform-origin:bottom left;
+      transform:rotate(3.5deg) scale(.8);transform-origin:bottom right;
     }
     .phone-screen{border-radius:24px}
     .phone-hero{padding:14px 13px 11px}
@@ -244,8 +244,8 @@
     .phone-links{display:none}
     .phone-call{font-size:13.5px;padding:10px;margin-top:10px}
     .phone-links span{font-size:10.5px;padding:6px 1px;white-space:nowrap}
-    .phone-stage{bottom:-30px}
-    .example-tag{left:62px}
+    .phone-stage{bottom:-30px;right:-30px}
+    .example-tag{left:auto;right:10px;transform:rotate(2deg)}
   }
 
   /* ---------- trust strip ---------- */
