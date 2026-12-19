@@ -422,6 +422,35 @@
   .about-tagline span{color:var(--accent-dark)}
   .about-copy{color:var(--muted);font-size:19px;margin-top:18px;display:grid;gap:16px}
   .about-copy strong{color:var(--ink)}
+  .founder-quote{
+    margin:56px 0 0;position:relative;overflow:hidden;
+    background:
+      radial-gradient(520px 300px at 96% -20%,rgba(91,46,229,.8),transparent 65%),
+      radial-gradient(440px 280px at -6% 125%,rgba(228,87,29,.55),transparent 60%),
+      linear-gradient(150deg,var(--night-2),var(--night) 72%);
+    color:var(--night-ink);border-radius:28px;
+    padding:clamp(36px,6vw,64px);
+  }
+  .founder-quote::after{
+    content:"";position:absolute;width:340px;height:110px;right:-70px;top:26px;
+    border:2px solid rgba(255,183,3,.45);border-radius:50%;transform:rotate(-14deg);
+    pointer-events:none;
+  }
+  .founder-quote blockquote{margin:0;position:relative;z-index:1;max-width:20em}
+  .founder-quote blockquote p{
+    font-family:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;
+    font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.01em;
+  }
+  .founder-quote blockquote p span{color:var(--amber)}
+  .founder-quote-support{
+    position:relative;z-index:1;margin-top:24px;max-width:44em;
+    color:var(--night-muted);font-size:19px;
+  }
+  .founder-quote-support strong{color:var(--night-ink)}
+  .founder-quote figcaption{
+    position:relative;z-index:1;margin-top:26px;font-weight:800;font-size:17px;
+  }
+  .founder-quote figcaption span{color:var(--amber)}
   .values{display:grid;gap:16px}
   .value{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:22px 24px}
   .value h3{font-size:21px;font-weight:800}
@@ -1129,6 +1158,15 @@
           <p>The person who recommends the work is the person responsible for it. No call center, no hand-offs, no runaround.</p>
         </div>
       </div>
+    </div>
+    <div class="wrap">
+      <figure class="founder-quote">
+        <blockquote>
+          <p>&ldquo;I paid for the hard lessons <span>so your business doesn&rsquo;t have to.</span>&rdquo;</p>
+        </blockquote>
+        <p class="founder-quote-support">Decades of living experience and everything I&rsquo;ve learned — I&rsquo;m sharing it with you. <strong>I&rsquo;m walking the walk with you,</strong> so you can skip the hard lessons I personally learned.</p>
+        <figcaption>Victor Lombardo <span>· Founder</span></figcaption>
+      </figure>
     </div>
   </section>
 
