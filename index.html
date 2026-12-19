@@ -555,12 +555,41 @@
       linear-gradient(160deg,var(--night-2),var(--night) 72%);
     color:var(--night-ink);text-align:center;
   }
-  .contact h2{font-size:clamp(38px,6vw,60px);font-weight:800;max-width:16em;margin-inline:auto}
-  .contact .lede{color:var(--night-muted);font-size:21px;margin:20px auto 0;max-width:36em}
-  .contact-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px}
+  .contact-grid{
+    display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+    gap:56px;align-items:start;text-align:left;
+  }
+  .contact h2{font-size:clamp(38px,5.4vw,58px);font-weight:800;max-width:12em}
+  .contact .lede{color:var(--night-muted);font-size:21px;margin-top:20px;max-width:30em}
+  .contact-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
   .contact .btn-call{font-size:21px;padding:18px 34px;min-height:64px}
-  .contact-note{margin-top:22px;color:var(--night-muted);font-size:16.5px}
+  .contact-email{margin-top:24px;color:var(--night-muted);font-size:17.5px}
+  .contact-email a{
+    color:var(--amber);font-weight:800;text-decoration:underline;
+    text-underline-offset:4px;overflow-wrap:anywhere;
+  }
+  .contact .interest-chips{justify-content:flex-start}
+  .contact-note{margin-top:30px;color:var(--night-muted);font-size:16.5px}
   .contact-note strong{color:var(--night-ink)}
+  .form-head h3{font-size:clamp(30px,4vw,40px);font-weight:800}
+  .form-head p{color:var(--night-muted);font-size:19px;margin-top:10px}
+  .form-shell{
+    margin-top:24px;background:#fff;border-radius:24px;overflow:hidden;
+    border:1px solid rgba(255,248,236,.22);
+    box-shadow:0 30px 70px rgba(0,0,0,.45);
+  }
+  .form-shell iframe{display:block;width:100%;height:900px;border:0;background:#fff}
+  .form-fallback{margin-top:16px;color:var(--night-muted);font-size:16px}
+  .form-fallback a{color:var(--amber);font-weight:800;text-underline-offset:4px}
+  @media (max-width:920px){
+    .contact-grid{grid-template-columns:1fr;gap:52px}
+    .contact h2{max-width:16em}
+    .contact .lede{max-width:36em}
+  }
+  @media (max-width:520px){
+    .contact .btn-call{font-size:19px;padding:16px 26px}
+    .form-shell{border-radius:18px}
+  }
 
   footer{background:var(--night);color:var(--night-muted);border-top:1px solid rgba(255,248,236,.14)}
   .footer-in{
@@ -1144,31 +1173,44 @@
 
   <!-- CONTACT -->
   <section class="contact" id="contact">
-    <div class="wrap">
-      <h2>Let’s get your business found.</h2>
-      <p class="lede">One call. Whatever kind of business you run, tell me about it — we’ll listen first, then recommend only what fits, as a one-off project or ongoing support.</p>
-      <div class="contact-ctas">
-        <a class="btn btn-call" href="tel:+15618405273">
-          <svg class="phone-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>
-          Call (561) 840-5273
-        </a>
-        <a class="btn btn-ghost" href="sms:+15618405273">Text instead</a>
-      </div>
-      <div class="interest">
-        <p>Tell me what you’re interested in — tap one and it starts the text for you:</p>
-        <div class="interest-chips">
-          <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20website%20development.">Website development</a>
-          <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20graphic%20design%20and%20branding.">Design &amp; branding</a>
-          <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20living%20posters%20and%20motion.">Living posters &amp; motion</a>
-          <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20marketing%20intelligence.">Marketing intelligence</a>
-          <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20business%20automation.">Business automation</a>
-          <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20digital%20marketing%20and%20growth.">Digital marketing &amp; growth</a>
-          <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20commercial%20music%20and%20audio%20branding.">Commercial music &amp; audio branding</a>
-          <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20The%20Living%20Commercial%20package.">The Living Commercial</a>
-          <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20not%20sure%20what%20I%20need%20yet%20%E2%80%94%20can%20we%20talk%3F">Not sure yet</a>
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Let’s get your business found.</h2>
+        <p class="lede">One call. Whatever kind of business you run, tell me about it — we’ll listen first, then recommend only what fits, as a one-off project or ongoing support.</p>
+        <div class="contact-ctas">
+          <a class="btn btn-call" href="tel:+15618405273">
+            <svg class="phone-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>
+            Call (561) 840-5273
+          </a>
+          <a class="btn btn-ghost" href="sms:+15618405273">Text instead</a>
         </div>
+        <p class="contact-email">Prefer email? <a href="mailto:contact@multiversemarketingllc.com">contact@multiversemarketingllc.com</a></p>
+        <div class="interest">
+          <p>Tell me what you’re interested in — tap one and it starts the text for you:</p>
+          <div class="interest-chips">
+            <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20website%20development.">Website development</a>
+            <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20graphic%20design%20and%20branding.">Design &amp; branding</a>
+            <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20living%20posters%20and%20motion.">Living posters &amp; motion</a>
+            <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20marketing%20intelligence.">Marketing intelligence</a>
+            <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20business%20automation.">Business automation</a>
+            <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20digital%20marketing%20and%20growth.">Digital marketing &amp; growth</a>
+            <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20commercial%20music%20and%20audio%20branding.">Commercial music &amp; audio branding</a>
+            <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20interested%20in%20The%20Living%20Commercial%20package.">The Living Commercial</a>
+            <a href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27m%20not%20sure%20what%20I%20need%20yet%20%E2%80%94%20can%20we%20talk%3F">Not sure yet</a>
+          </div>
+        </div>
+        <p class="contact-note"><strong>Multiverse Marketing LLC</strong> · Cleburne, Texas · Local roots, remote support beyond</p>
       </div>
-      <p class="contact-note"><strong>Multiverse Marketing LLC</strong> · Cleburne, Texas · Local roots, remote support beyond</p>
+      <div>
+        <div class="form-head">
+          <h3>Tell us about your business</h3>
+          <p>Free consultation. We reply within one business day.</p>
+        </div>
+        <div class="form-shell">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfXfA4bsSU94TMURwTjSlmfVWPmU182b9qOIQKRPcdgVEUU3g/viewform?embedded=true" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" loading="lazy" title="Multiverse Marketing contact form">Loading…</iframe>
+        </div>
+        <p class="form-fallback">Form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfXfA4bsSU94TMURwTjSlmfVWPmU182b9qOIQKRPcdgVEUU3g/viewform" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+      </div>
     </div>
   </section>
 
