@@ -370,6 +370,20 @@
     font-weight:800;color:var(--accent-dark);text-decoration:none;font-size:17px;
   }
   .service-cta:hover{text-decoration:underline;text-underline-offset:4px}
+  .price-block{margin-top:22px;padding-top:18px;border-top:2px dashed var(--line)}
+  .price-label{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .price-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .price-list li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:16px;line-height:1.35}
+  .price-list li>span:first-child{color:var(--muted);font-weight:600}
+  .price-amt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--accent-dark);white-space:nowrap;font-size:19px}
+  .price-amt small{font-family:"Public Sans",sans-serif;font-size:13px;font-weight:700;color:var(--muted)}
+  .price-custom{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:21px;color:var(--accent-dark)}
+  .price-custom span{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:15px;color:var(--muted);margin-top:3px}
+  .signature-card .price-block{border-top-color:rgba(255,248,236,.3)}
+  .signature-card .price-label{color:var(--night-muted)}
+  .signature-card .price-list li>span:first-child{color:var(--night-ink);font-size:17px}
+  .signature-card .price-amt{color:var(--amber);font-size:32px}
+  .price-fineprint{margin-top:14px;color:var(--muted);font-size:15px;max-width:54em}
   .services-note{margin-top:34px;color:var(--muted);font-size:18px;max-width:46em}
   .services-note strong{color:var(--ink)}
   @media (max-width:980px){.service-grid{grid-template-columns:repeat(2,1fr)}}
@@ -719,9 +733,9 @@
         </div>
         <div class="get-card">
           <h3>Priced fair. Quoted straight.</h3>
-          <p>Tell me what your business needs and I’ll give you a clear quote before any work starts. No surprise fees, no agency jargon, no pressure.</p>
-          <p>And that page is only the starting point. Branding, living posters, marketing reporting, automation, and ongoing growth support are all under one roof — start with what you need now, add the rest when you’re ready.</p>
-          <p class="price-line">Start with a conversation: <span>(561) 840-5273</span></p>
+          <p>Starting prices are listed right on this page — no guessing, no agency jargon. Tell me what your business needs and I’ll give you a clear final quote before any work starts. No surprise fees, no pressure.</p>
+          <p>And that page is only the starting point. Branding, living posters, commercial music, marketing reporting, automation, and ongoing growth support are all under one roof — start with what you need now, add the rest when you’re ready.</p>
+          <p class="price-line">Small-business websites from <span>$599</span> · landing pages from <span>$299</span></p>
           <a class="btn btn-call" href="#services">See all seven services</a>
         </div>
       </div>
@@ -734,7 +748,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Make your business stand out.</h2>
-        <p>From a first website to a smarter marketing workflow, choose the support you need — without unnecessary complexity. Every engagement starts with a conversation, not a package you’re pushed into.</p>
+        <p>From a first website to a smarter marketing workflow, choose the support you need — without unnecessary complexity. Starting prices are shown on every service, and every engagement still begins with a conversation, not a package you’re pushed into.</p>
       </div>
       <div class="service-grid">
         <article class="service-card">
@@ -742,10 +756,18 @@
           <h3>Website development</h3>
           <p>Modern, mobile-friendly websites that make it easy for customers to find you, trust you, and contact you.</p>
           <ul class="service-list">
-            <li>Local business and professional sites</li>
-            <li>Online stores and artist sites</li>
+            <li>Local business, professional, and artist sites</li>
             <li>Services, hours, location, and tap-to-call</li>
           </ul>
+          <div class="price-block">
+            <p class="price-label">Starting at</p>
+            <ul class="price-list">
+              <li><span>Landing page</span><span class="price-amt">$299</span></li>
+              <li><span>Small-business website</span><span class="price-amt">$599</span></li>
+              <li><span>E-commerce store</span><span class="price-amt">$999</span></li>
+              <li><span>Website maintenance</span><span class="price-amt">$49<small>/mo</small></span></li>
+            </ul>
+          </div>
           <a class="service-cta" href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27d%20like%20to%20discuss%20website%20development%20for%20my%20business.">Discuss this service
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -754,10 +776,18 @@
           <h3>Graphic design &amp; branding</h3>
           <p>Design that reflects your personality and looks like the business you actually run — not a template with your name pasted on.</p>
           <ul class="service-list">
-            <li>Logos and complete brand identities</li>
             <li>Promotional graphics for social and print</li>
             <li>Print-ready files, done right the first time</li>
           </ul>
+          <div class="price-block">
+            <p class="price-label">Starting at</p>
+            <ul class="price-list">
+              <li><span>Logo</span><span class="price-amt">$149</span></li>
+              <li><span>Brand identity package</span><span class="price-amt">$399</span></li>
+              <li><span>Promotional poster</span><span class="price-amt">$49</span></li>
+              <li><span>Social graphics package</span><span class="price-amt">$149</span></li>
+            </ul>
+          </div>
           <a class="service-cta" href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27d%20like%20to%20discuss%20graphic%20design%20and%20branding%20for%20my%20business.">Discuss this service
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -766,10 +796,16 @@
           <h3>Living posters &amp; motion</h3>
           <p>Cinematic animated creative that brings a product, event, or promotion to life — and stops the scroll.</p>
           <ul class="service-list">
-            <li>Animated posters for specials and events</li>
-            <li>Short promo video for launches and releases</li>
+            <li>For specials, events, launches, and releases</li>
             <li>Moving displays for windows, lobbies, and counters</li>
           </ul>
+          <div class="price-block">
+            <p class="price-label">Starting at</p>
+            <ul class="price-list">
+              <li><span>Living poster</span><span class="price-amt">$99</span></li>
+              <li><span>Cinematic promotional video</span><span class="price-amt">$249</span></li>
+            </ul>
+          </div>
           <a class="service-cta" href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27d%20like%20to%20discuss%20living%20posters%20and%20motion%20for%20my%20business.">Discuss this service
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -782,6 +818,12 @@
             <li>Weekly or monthly executive reporting</li>
             <li>Usable next steps, in everyday language</li>
           </ul>
+          <div class="price-block">
+            <p class="price-label">Starting at</p>
+            <ul class="price-list">
+              <li><span>Reporting &amp; dashboards</span><span class="price-amt">$99<small>/mo</small></span></li>
+            </ul>
+          </div>
           <a class="service-cta" href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27d%20like%20to%20discuss%20marketing%20intelligence%20for%20my%20business.">Discuss this service
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -794,6 +836,10 @@
             <li>Automate follow-ups, reminders, and busywork</li>
             <li>Set up plainly, explained clearly</li>
           </ul>
+          <div class="price-block">
+            <p class="price-label">Pricing</p>
+            <p class="price-custom">Custom quote<span>Scoped to the tools and workflows you already use.</span></p>
+          </div>
           <a class="service-cta" href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27d%20like%20to%20discuss%20business%20automation%20for%20my%20business.">Discuss this service
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -806,6 +852,10 @@
             <li>Search visibility, so customers find you first</li>
             <li>Campaigns tied to goals you can measure</li>
           </ul>
+          <div class="price-block">
+            <p class="price-label">Pricing</p>
+            <p class="price-custom">Packages by consultation<span>Custom quote based on your goals and channels.</span></p>
+          </div>
           <a class="service-cta" href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27d%20like%20to%20discuss%20digital%20marketing%20and%20growth%20for%20my%20business.">Discuss this service
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -814,12 +864,21 @@
           <h3>Commercial music &amp; audio branding</h3>
           <p>A sound customers recognize before they see your name. Original music made for your business — not a stock track everybody else is using.</p>
           <ul class="service-list">
-            <li>Custom business jingles and commercial songs</li>
-            <li>Corporate musical themes and full promotional songs</li>
-            <li>Sonic logos — short, recognizable audio signatures</li>
             <li>Daily-special jingles for restaurants and food trucks</li>
-            <li>Music for retailers, real estate property videos, and podcast intros and outros</li>
+            <li>Music for retailers, real estate videos, and podcast intros and outros</li>
           </ul>
+          <div class="price-block">
+            <p class="price-label">Starting at</p>
+            <ul class="price-list">
+              <li><span>Sonic logo</span><span class="price-amt">$79</span></li>
+              <li><span>Custom business jingle</span><span class="price-amt">$99</span></li>
+              <li><span>Commercial song (15–30 sec)</span><span class="price-amt">$149</span></li>
+              <li><span>Corporate musical theme</span><span class="price-amt">$249</span></li>
+              <li><span>Full promotional song</span><span class="price-amt">$349</span></li>
+              <li><span>Living poster with custom jingle</span><span class="price-amt">$199</span></li>
+              <li><span>Complete audiovisual campaign</span><span class="price-amt">$499</span></li>
+            </ul>
+          </div>
           <a class="service-cta" href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27d%20like%20to%20discuss%20commercial%20music%20and%20audio%20branding%20for%20my%20business.">Discuss this service
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -836,11 +895,18 @@
             <li>Promotional advertising copy</li>
             <li>Defined commercial usage rights</li>
           </ul>
+          <div class="price-block">
+            <p class="price-label">Signature package pricing</p>
+            <ul class="price-list">
+              <li><span>The Living Commercial</span><span class="price-amt">from $499</span></li>
+            </ul>
+          </div>
           <a class="service-cta" href="sms:+15618405273?&amp;body=Hi%20Victor%2C%20I%27d%20like%20to%20discuss%20The%20Living%20Commercial%20package%20for%20my%20business.">Discuss The Living Commercial
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
       </div>
       <p class="services-note"><strong>Not sure which one you need?</strong> That’s normal — and it’s exactly what the first conversation is for. We listen first, then recommend only what fits.</p>
+      <p class="price-fineprint">Prices shown are starting prices. Your final quote depends on scope, production, and — for music and video — commercial licensing and usage rights, and is always confirmed with you before any work starts.</p>
     </div>
   </section>
 
@@ -1050,7 +1116,7 @@
         </details>
         <details>
           <summary>How much does it cost?</summary>
-          <p>It depends on what you need, which is why every engagement starts with a consultation — not a price list. After discovery, you get a practical recommendation with clear scope and expectations before any work starts. No surprise fees, no package you’re pushed into.</p>
+          <p>Starting prices are listed with each service above — landing pages from $299, small-business websites from $599, logos from $149, living posters from $99, and custom jingles from $99, for example. Your final quote depends on scope, production, and commercial licensing or usage rights, and you’ll have it in clear terms before any work starts. No surprise fees, no package you’re pushed into.</p>
         </details>
         <details>
           <summary>What do you need from me?</summary>
