@@ -744,6 +744,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&
       <a href="#benefits">Beneficios</a>
       <a href="#what-you-get">Lo que recibe</a>
       <a href="#services">Productos y Servicios</a>
+      <a href="#order">Ordene</a>
       <a href="#motion">En movimiento</a>
       <a href="#proof">Ejemplos</a>
       <a href="#how">Cómo funciona</a>
@@ -1131,6 +1132,133 @@ v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListe
   </section>
 
   <!-- LIVING POSTERS -->
+  
+  
+<style>
+#order{background:linear-gradient(150deg,var(--night-2),var(--night) 72%);color:var(--night-ink)}
+#order .of-wrap{max-width:920px;margin:0 auto}
+#order .of-sub{color:#c7d2fe;font-size:20px}
+#order .of-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,248,236,.16);border-radius:16px;padding:20px;margin:16px 0}
+#order label.of-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid rgba(255,248,236,.16);border-radius:12px;margin:8px 0;cursor:pointer;background:rgba(255,255,255,.04)}
+#order label.of-item b{flex:1}
+#order .of-price{color:var(--amber);font-weight:700;white-space:nowrap}
+#order small{display:block;color:#aebadd;font-weight:400;margin-top:3px}
+#order input[type=text],#order input[type=email],#order input[type=tel],#order textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid rgba(255,248,236,.25);background:rgba(0,0,0,.25);color:#fff;margin:6px 0 12px}
+#order button{background:var(--accent);color:var(--accent-ink);border:0;padding:14px 20px;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer}
+#order .of-row{display:flex;justify-content:space-between;padding:6px 0}
+#order .of-total{font-size:1.25rem;font-weight:800;color:var(--amber)}
+#order .of-note{color:#c7d2fe;font-size:.92rem}
+#order pre{white-space:pre-wrap;background:rgba(0,0,0,.25);padding:14px;border-radius:12px;display:none}
+</style>
+  <!-- ORDER -->
+  <section id="order">
+    <div class="wrap">
+<div class="of-wrap">
+
+
+<h2 id="title">Build your order</h2>
+<p class="of-sub" id="subtitle">Pick your products. See the estimated total and 50% deposit instantly. No payment here — Victor confirms scope first, then sends a Stripe deposit invoice.</p>
+
+<div class="of-card"><h2 id="hWeb">Websites &amp; chat</h2><div id="web"></div>
+<h3 id="hChat">Chat: basic or premium (pick one)</h3><div id="chat"></div></div>
+
+<div class="of-card"><h2 id="hBrand">Branding, posters &amp; video</h2><div id="brand"></div></div>
+<div class="of-card"><h2 id="hMusic">Music &amp; artists</h2><div id="music"></div></div>
+<div class="of-card"><h2 id="hMonthly">Monthly (full price, no Founding Five discount)</h2><div id="monthly"></div></div>
+
+<div class="of-card">
+<label class="of-item"><input type="checkbox" id="founding" checked onchange="calc()"><b><span id="foundingLabel">Founding Five — 20% off first project</span><small id="foundingSmall">First five local businesses, deposit by January 8, 2027. One per business, first project only.</small></b><span class="price">−20%</span></label>
+<div class="of-row"><span id="lSub">One-time subtotal (starting-at prices)</span><span id="sub">$0</span></div>
+<div class="of-row"><span id="lDisc">Founding Five discount</span><span id="disc">−$0</span></div>
+<div class="row total"><span id="lTotal">Estimated one-time total</span><span id="total">$0</span></div>
+<div class="of-row"><span id="lDeposit">50% deposit due after scope is confirmed</span><span id="deposit">$0</span></div>
+<div class="of-row"><span id="lMonthly">Monthly services</span><span id="monthlyTotal">$0/mo</span></div>
+<p class="of-note" id="terms">Starting-at prices. Final quote depends on scope. No deposit, no build. Premium chat includes Basic setup; Basic clients upgrade later for the $150 difference.</p>
+</div>
+
+<div class="of-card"><h2 id="hContact">Your details</h2>
+<input id="biz" placeholder="Business name *"><input id="name" placeholder="Your name *">
+<input id="phone" type="tel" placeholder="Phone *"><input id="email" type="email" placeholder="Email">
+<textarea id="notes" rows="3" placeholder="Anything Victor should know?"></textarea>
+<button onclick="submitOrder()" id="sendBtn">Send order request</button>
+<p class="of-note" id="sendNote">Prototype: this opens your email app addressed to contact@multiversemarketingllc.com with the order filled in. Live version would save to a sheet + email Victor automatically.</p>
+<pre id="out"></pre></div>
+</div>
+<script>
+const P=[
+ // [group, price, monthly, en, es, enDesc, esDesc]
+ ['web',299,0,'The One-Page Closer — landing page','Nuestra Página que Cierra','One focused page that turns a search or click into a call, booking, or form.','Una página enfocada que convierte una búsqueda o un clic en llamada, cita o formulario.'],
+ ['web',599,0,'The Hometown Website','El Sitio Web de su Pueblo','Small-business website, English or Spanish. Second language version quoted separately.','Sitio web para su negocio, en inglés o español. La segunda versión se cotiza por separado.'],
+ ['web',999,0,'E-commerce website','Tienda en línea','Sell products online.','Venda sus productos en línea.'],
+ ['brand',149,0,'The Mark That Sticks — logo','Logotipo único','A logo customers remember.','Un logotipo que sus clientes recuerdan.'],
+ ['brand',399,0,'The Whole Look — brand identity','Identidad completa de marca','Logo, colors, and look working together.','Logotipo, colores y estilo trabajando juntos.'],
+ ['brand',49,0,'Poster','Póster','One poster, ready to share.','Un póster, listo para compartir.'],
+ ['brand',99,0,'Living Poster','Póster viviente','Motion poster. Jingle not included at this price.','Póster con movimiento. El jingle no está incluido a este precio.'],
+ ['brand',199,0,'The Singing Living Poster','Póster viviente con jingle','Living poster + original jingle.','Póster viviente + jingle original.'],
+ ['brand',149,0,'The Feed Kit — social package','Paquete para redes sociales','Graphics for your social pages.','Gráficos para sus redes sociales.'],
+ ['brand',249,0,'The Mini-Movie Promo — promo video','Video promocional','Short promo video for your business.','Video promocional corto para su negocio.'],
+ ['brand',499,0,'The Living Commercial','El Comercial Viviente','Signature commercial package.','Nuestro paquete comercial insignia.'],
+ ['music',79,0,'The Sound Signature — sonic logo','Firma sonora','A sound customers recognize as yours.','Un sonido que sus clientes reconocen como suyo.'],
+ ['music',99,0,'The Name-You-Hum Jingle','Jingle con su nombre','Original jingle built around your name.','Jingle original creado alrededor de su nombre.'],
+ ['music',149,0,'Commercial song','Canción comercial','Original commercial song.','Canción comercial original.'],
+ ['music',249,0,'Corporate theme','Tema corporativo','Theme music for your brand.','Música tema para su marca.'],
+ ['music',349,0,'Full promo song','Canción promocional completa','Full promotional song.','Canción promocional completa.'],
+ ['music',149,0,'Premium Album Covers','Portadas premium de álbum','Cover + social kit + living poster version.','Portada + kit social + versión en póster viviente.'],
+ ['music',149,0,'Premium Book Jackets','Portadas premium de libro','Book jacket design.','Diseño de portada de libro.'],
+ ['music',99,0,'The One-Page Press Kit — artist one-sheet','Hoja de prensa de una página','Photo, bio, best songs, streaming links, booking contact.','Foto, biografía, mejores canciones, enlaces y contacto.'],
+ ['music',499,0,'The Release-Ready Artist Package','Paquete completo para artistas','Premium album cover + social kit + living poster, one-sheet, landing page.','Portada premium + kit social + póster viviente, hoja de prensa y página de aterrizaje.'],
+ ['monthly',49,1,'The Keep-It-Current Plan — website maintenance','Plan de mantenimiento web','Updates and care for your site.','Actualizaciones y cuidado de su sitio.'],
+ ['monthly',99,1,'The Clear-Numbers Report — reporting','Informe de números claros','Monthly marketing numbers, explained plainly.','Sus números de mercadotecnia cada mes, explicados con claridad.'],
+];
+const CHAT=[
+ [0,'No chat for now','Sin chat por ahora','',''],
+ [149,'BASIC — The Doorbell: Live Chat Setup','BÁSICO — El Timbre: chat en vivo','A human answers: visitor taps chat, your phone dings, you reply. Offline inquiries land in your email. You staff it.','Responde una persona: el visitante toca el chat, su teléfono suena y usted responde. Fuera de horario, las consultas llegan a su correo. Usted lo atiende.'],
+ [299,'PREMIUM — The After-Hours Answerer: AI Chatbot Setup','PREMIUM — El que Responde Fuera de Horario: chatbot con IA','Includes Basic setup. AI answers first day and night from your services, hours and FAQs, captures name and phone, hands off to you. Platform subscription is yours, at cost, disclosed up front.','Incluye la instalación Básica. La IA responde primero día y noche con sus servicios, horarios y preguntas frecuentes, captura nombre y teléfono y le pasa el cliente. La suscripción de la plataforma es suya, al costo, informada desde el principio.'],
+];
+let lang='es';
+const T={en:{title:'Build your order',subtitle:'Pick your products. See the estimated total and 50% deposit instantly. No payment here — Victor confirms scope first, then sends a Stripe deposit invoice.',hWeb:'Websites',hChat:'Chat: basic or premium (pick one)',hBrand:'Branding, posters & video',hMusic:'Music & artists',hMonthly:'Monthly (full price, no Founding Five discount)',foundingLabel:'Founding Five — 20% off first project',foundingSmall:'First five local businesses, deposit by January 8, 2027. One per business, first project only.',lSub:'One-time subtotal (starting-at prices)',lDisc:'Founding Five discount',lTotal:'Estimated one-time total',lDeposit:'50% deposit — Victor sends a Stripe invoice for the exact amount',lMonthly:'Monthly services',terms:'Starting-at prices. Final quote depends on scope. No deposit, no build. Premium chat includes Basic setup; Basic clients upgrade later for the $150 difference.',hContact:'Your details',sendBtn:'Send order request',sendNote:'This opens your email app addressed to contact@multiversemarketingllc.com with the order filled in. Rather talk first? Call (561) 840-5273.'},
+es:{title:'Arme su pedido',subtitle:'Descubra y comience a disfrutar los beneficios de nuestros productos. Tecnología a su alcance. Elija sus productos y vea el total estimado y el depósito del 50% al instante. Aquí no se paga: Victor confirma el alcance primero y después le envía la factura de Stripe del depósito.',hWeb:'Sitios web',hChat:'Chat: básico o premium (elija uno)',hBrand:'Marca, pósters y video',hMusic:'Música y artistas',hMonthly:'Mensual (precio completo, sin descuento Cinco Fundadores)',foundingLabel:'Cinco Fundadores — 20% de descuento en su primer proyecto',foundingSmall:'Primeros cinco negocios locales, depósito antes del 8 de enero de 2027. Uno por negocio, solo el primer proyecto.',lSub:'Subtotal único (precios desde)',lDisc:'Descuento Cinco Fundadores',lTotal:'Total único estimado',lDeposit:'Depósito del 50% — Victor le envía una factura de Stripe por el monto exacto',lMonthly:'Servicios mensuales',terms:'Precios desde. La cotización final depende del alcance. Sin depósito, no se construye. El chat Premium incluye la instalación Básica; clientes Básicos actualizan después por la diferencia de $150.',hContact:'Sus datos',sendBtn:'Enviar solicitud de pedido',sendNote:'Esto abre su correo dirigido a contact@multiversemarketingllc.com con el pedido listo. ¿Prefiere hablar primero? Llame al (561) 840-5273.'}};
+function money(n){return '$'+n.toLocaleString('en-US',{maximumFractionDigits:0})}
+function render(){
+ for(const g of ['web','brand','music','monthly'])document.getElementById(g).innerHTML='';
+ P.forEach((p,i)=>{const d=document.createElement('label');d.className='of-item';
+  d.innerHTML=`<input type="checkbox" class="prod" data-i="${i}" onchange="calc()"><b>${lang=='en'?p[3]:p[4]}<small>${lang=='en'?p[5]:p[6]}</small></b><span class="price">${money(p[1])}${p[2]?'/mo':''}</span>`;
+  document.getElementById(p[0]).appendChild(d)});
+ const c=document.getElementById('chat');c.innerHTML='';
+ CHAT.forEach((p,i)=>{const d=document.createElement('label');d.className='of-item';
+  d.innerHTML=`<input type="radio" name="chat" value="${p[0]}" data-i="${i}" ${i==0?'checked':''} onchange="calc()"><b>${lang=='en'?p[1]:p[2]}<small>${lang=='en'?p[3]:p[4]}</small></b><span class="price">${p[0]?money(p[0]):''}</span>`;
+  c.appendChild(d)});
+ for(const k in T[lang]){const e=document.getElementById(k);if(e)e.textContent=T[lang][k]}
+ document.getElementById('biz').placeholder=lang=='en'?'Business name *':'Nombre de su negocio *';
+ document.getElementById('name').placeholder=lang=='en'?'Your name *':'Su nombre *';
+ document.getElementById('phone').placeholder=lang=='en'?'Phone *':'Teléfono *';
+ document.getElementById('notes').placeholder=lang=='en'?'Anything Victor should know?':'¿Algo que Victor deba saber?';
+ calc();
+}
+function totals(){let one=0,mo=0,items=[];
+ document.querySelectorAll('.prod:checked').forEach(x=>{const p=P[x.dataset.i];items.push((lang=='en'?p[3]:p[4])+' — '+money(p[1])+(p[2]?'/mo':''));p[2]?mo+=p[1]:one+=p[1]});
+ const chat=document.querySelector('input[name=chat]:checked');const cp=+chat.value;
+ if(cp){one+=cp;items.push((lang=='en'?CHAT[chat.dataset.i][1]:CHAT[chat.dataset.i][2])+' — '+money(cp))}
+ const disc=document.getElementById('founding').checked?Math.round(one*.20):0;
+ return{one,mo,disc,total:one-disc,deposit:Math.round((one-disc)/2),items}}
+function calc(){const t=totals();
+ sub.textContent=money(t.one);disc.textContent='−'+money(t.disc);total.textContent=money(t.total);
+ deposit.textContent=money(t.deposit);monthlyTotal.textContent=money(t.mo)+'/mo'}
+function setLang(l){const checked=[...document.querySelectorAll('.prod:checked')].map(x=>x.dataset.i);
+ const chat=document.querySelector('input[name=chat]:checked')?.dataset.i;lang=l;render();
+ checked.forEach(i=>document.querySelector(`.prod[data-i="${i}"]`).checked=true);
+ if(chat)document.querySelector(`input[name=chat][data-i="${chat}"]`).checked=true;calc()}
+function submitOrder(){const t=totals();
+ if(!biz.value||!name.value||!phone.value||!t.items.length){alert(lang=='en'?'Pick at least one product and add business, name, and phone.':'Elija al menos un producto y agregue negocio, nombre y teléfono.');return}
+ const body=[`Business/Negocio: ${biz.value}`,`Name/Nombre: ${name.value}`,`Phone/Teléfono: ${phone.value}`,`Email: ${email.value}`,'','ORDER / PEDIDO:',...t.items,'',
+ `One-time subtotal: ${money(t.one)}`,`Founding Five discount: -${money(t.disc)}`,`Estimated total: ${money(t.total)}`,`50% deposit (Stripe invoice from Victor): ${money(t.deposit)}`,`Monthly: ${money(t.mo)}/mo`,'',`Notes: ${notes.value}`].join('\n');
+ out.style.display='block';out.textContent=body;
+ location.href='mailto:contact@multiversemarketingllc.com?subject='+encodeURIComponent('Multiverse order request — '+biz.value)+'&body='+encodeURIComponent(body)}
+render();
+</script>
+    </div>
+  </section>
+
   <section class="poster-sec" id="motion">
     <div class="wrap poster-grid">
       <div class="poster-stage" aria-hidden="true">
