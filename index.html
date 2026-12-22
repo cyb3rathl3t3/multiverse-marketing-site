@@ -422,7 +422,9 @@
   .about-copy strong{color:var(--ink)}
 
 #about{position:relative}
-.owner-cutout{position:absolute;bottom:0;right:max(8px,calc((100% - 1120px)/2));height:min(520px,55%);width:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+.owner-cutout{position:absolute;bottom:0;right:max(8px,calc((100% - 1120px)/2));height:min(560px,58%);width:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+@media (min-width:1024px){.founder-quote-support{max-width:33em}.founder-quote figcaption{max-width:33em}}
+@media (max-width:880px){.founder-quote-support{padding-right:96px}.founder-quote figcaption{padding-right:96px}}
 @media (max-width:1023px){.owner-cutout{height:220px}}
 @media (max-width:880px){.owner-cutout{height:180px;right:2px}}
   .founder-quote{
